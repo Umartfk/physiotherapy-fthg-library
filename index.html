@@ -2,109 +2,330 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Physiotherapy FTHG e-Library</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7f6;color:#18352f}
-header{background:#123e35;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
-header h2{margin:0;font-size:19px}
-nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
-.hero{padding:75px 8%;background:linear-gradient(120deg,#123e35,#207b65);color:white}
-.hero h1{font-size:clamp(32px,5vw,52px);max-width:700px;margin:0 0 15px}
-.hero p{max-width:600px;line-height:1.8;color:#e0eee9}
-.btn{border:0;padding:13px 20px;border-radius:6px;cursor:pointer;font-weight:bold}
-.primary{background:#d8b66a;color:#18352f}
-.outline{background:transparent;border:1px solid white;color:white}
-.section{padding:45px 8%}
-.section h2{margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:white;padding:22px;border-radius:10px;border:1px solid #e0e9e5}
-.card h3{margin:8px 0}
-.card p{font-size:14px;line-height:1.6;color:#65736e}
-footer{background:#123e35;color:white;padding:25px 8%;text-align:center}
-.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px}
-.panel{background:white;width:100%;max-width:420px;padding:25px;border-radius:12px}
-.panel input{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ccd8d2;border-radius:6px}
-.panel button{width:100%;margin-top:8px}
-.close{float:right;background:none;border:0;font-size:24px;cursor:pointer}
-#message{font-size:13px;color:#a33}
-.hidden{display:none}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physiotherapy FTHG e-Library</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7f6;
+      color: #18352f;
+    }
+
+    header {
+      background: #123e35;
+      color: white;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    header h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+
+    .hero {
+      padding: 75px 8%;
+      background: linear-gradient(120deg, #123e35, #207b65);
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      max-width: 700px;
+      margin: 0 0 15px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      line-height: 1.8;
+      color: #e0eee9;
+    }
+
+    .btn {
+      border: 0;
+      padding: 13px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .primary {
+      background: #d8b66a;
+      color: #18352f;
+    }
+
+    .outline {
+      background: transparent;
+      border: 1px solid white;
+      color: white;
+    }
+
+    .section {
+      padding: 45px 8%;
+    }
+
+    .section h2 {
+      margin-top: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 10px;
+      border: 1px solid #e0e9e5;
+    }
+
+    .card h3 {
+      margin: 8px 0;
+    }
+
+    .card p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #65736e;
+    }
+
+    footer {
+      background: #123e35;
+      color: white;
+      padding: 25px 8%;
+      text-align: center;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: #0009;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .panel {
+      background: white;
+      width: 100%;
+      max-width: 420px;
+      padding: 25px;
+      border-radius: 12px;
+    }
+
+    .panel input {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0 15px;
+      border: 1px solid #ccd8d2;
+      border-radius: 6px;
+    }
+
+    .panel button {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .close {
+      float: right;
+      background: none;
+      border: 0;
+      font-size: 24px;
+      cursor: pointer;
+      color: #18352f;
+    }
+
+    #message {
+      font-size: 13px;
+      color: #a33;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 18px 5%;
+      }
+
+      nav a {
+        margin-left: 8px;
+      }
+
+      .hero {
+        padding: 55px 6%;
+      }
+
+      .section {
+        padding: 35px 6%;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header>
-<h2>PT FTHG e-Library</h2>
-<nav><a href="#specialties">Specialties</a><a href="#about">About</a></nav>
-<div>
-<button class="btn outline" id="loginBtn">Log in</button>
-<button class="btn primary" id="registerBtn">Register</button>
-</div>
-</header>
 
-<section class="hero">
-<h1>Knowledge that advances physiotherapy.</h1>
-<p>A digital knowledge hub for physiotherapy students, interns, researchers and professionals at Federal Teaching Hospital, Gombe.</p>
-<button class="btn primary" onclick="document.getElementById('specialties').scrollIntoView({behavior:'smooth'})">Explore specialties</button>
-</section>
+  <header>
+    <h2>PT FTHG e-Library</h2>
 
-<section class="section" id="specialties">
-<h2>Explore by specialty</h2>
-<p>Discover academic and clinical learning resources across physiotherapy disciplines.</p>
-<div class="grid" id="specialtyGrid">
-<div class="card"><h3>Orthopaedic Physiotherapy</h3><p>Musculoskeletal assessment and rehabilitation.</p></div>
-<div class="card"><h3>Neurological Physiotherapy</h3><p>Neurological rehabilitation and recovery.</p></div>
-<div class="card"><h3>Cardiopulmonary Physiotherapy</h3><p>Cardiac and respiratory rehabilitation.</p></div>
-<div class="card"><h3>Paediatric Physiotherapy</h3><p>Child development and rehabilitation.</p></div>
-<div class="card"><h3>Women's Health</h3><p>Pelvic health and women's rehabilitation.</p></div>
-<div class="card"><h3>Geriatric Physiotherapy</h3><p>Ageing, mobility and functional independence.</p></div>
-<div class="card"><h3>Sports Physiotherapy</h3><p>Sports injury prevention and rehabilitation.</p></div>
-<div class="card"><h3>Community Physiotherapy</h3><p>Community-based rehabilitation and public health.</p></div>
-<div class="card"><h3>Ergonomics</h3><p>Workplace health and injury prevention.</p></div>
-<div class="card"><h3>Research and Evidence</h3><p>Research papers, journals and clinical evidence.</p></div>
-</div>
-</section>
+    <nav>
+      <a href="#specialties">Specialties</a>
+      <a href="#about">About</a>
+    </nav>
 
-<section class="section" id="about">
-<h2>About the e-Library</h2>
-<p>A dedicated digital library for discovering physiotherapy textbooks, journals, research papers, clinical guidelines and learning materials.</p>
-</section>
+    <div>
+      <button class="btn outline" id="loginBtn">Log in</button>
+      <button class="btn primary" id="registerBtn">Register</button>
+    </div>
+  </header>
 
-<footer>Physiotherapy Department · Federal Teaching Hospital, Gombe</footer>
+  <section class="hero">
+    <h1>Knowledge that advances physiotherapy.</h1>
 
-<div class="modal" id="authModal">
-<div class="panel">
-<button class="close" id="closeModal">×</button>
-<h2 id="formTitle">Create your account</h2>
-<form id="authForm">
-<label>Full name</label><input id="fullName" required>
-<label>Username</label><input id="username" required>
-<label>Email address</label><input id="email" type="email" required>
-<label>Password</label><input id="password" type="password" minlength="8" required>
-<button class="btn primary" type="submit" id="submitBtn">Register</button>
-</form>
-<p id="message"></p>
-</div>
-</div>
-<script>
-const modal=document.getElementById('authModal');
-let mode='signup';
-function openAuth(m){
-mode=m;
-document.getElementById('formTitle').textContent=m==='signup'?'Create your account':'Log in';
-document.getElementById('fullName').parentElement.style.display=m==='signup'?'block':'none';
-document.getElementById('username').parentElement.style.display=m==='signup'?'block':'none';
-document.getElementById('submitBtn').textContent=m==='signup'?'Register':'Log in';
-document.getElementById('message').textContent='';
-modal.style.display='flex';
-}
-document.getElementById('registerBtn').onclick=()=>openAuth('signup');
-document.getElementById('loginBtn').onclick=()=>openAuth('login');
-document.getElementById('closeModal').onclick=()=>modal.style.display='none';
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="app.js"></script>
+    <p>
+      A digital knowledge hub for physiotherapy students, interns,
+      researchers and professionals at Federal Teaching Hospital, Gombe.
+    </p>
+
+    <button
+      class="btn primary"
+      onclick="document.getElementById('specialties').scrollIntoView({behavior:'smooth'})">
+      Explore specialties
+    </button>
+  </section>
+
+  <section class="section" id="specialties">
+    <h2>Explore by specialty</h2>
+
+    <p>
+      Discover academic and clinical learning resources across
+      physiotherapy disciplines.
+    </p>
+
+    <div class="grid" id="specialtyGrid">
+
+      <div class="card">
+        <h3>Orthopaedic Physiotherapy</h3>
+        <p>Musculoskeletal assessment and rehabilitation.</p>
+      </div>
+
+      <div class="card">
+        <h3>Neurological Physiotherapy</h3>
+        <p>Neurological rehabilitation and recovery.</p>
+      </div>
+
+      <div class="card">
+        <h3>Cardiopulmonary Physiotherapy</h3>
+        <p>Cardiac and respiratory rehabilitation.</p>
+      </div>
+
+      <div class="card">
+        <h3>Paediatric Physiotherapy</h3>
+        <p>Child development and rehabilitation.</p>
+      </div>
+
+      <div class="card">
+        <h3>Women's Health</h3>
+        <p>Pelvic health and women's rehabilitation.</p>
+      </div>
+
+      <div class="card">
+        <h3>Geriatric Physiotherapy</h3>
+        <p>Ageing, mobility and functional independence.</p>
+      </div>
+
+      <div class="card">
+        <h3>Sports Physiotherapy</h3>
+        <p>Sports injury prevention and rehabilitation.</p>
+      </div>
+
+      <div class="card">
+        <h3>Community Physiotherapy</h3>
+        <p>Community-based rehabilitation and public health.</p>
+      </div>
+
+      <div class="card">
+        <h3>Ergonomics</h3>
+        <p>Workplace health and injury prevention.</p>
+      </div>
+
+      <div class="card">
+        <h3>Research and Evidence</h3>
+        <p>Research papers, journals and clinical evidence.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <h2>About the e-Library</h2>
+
+    <p>
+      A dedicated digital library for discovering physiotherapy textbooks,
+      journals, research papers, clinical guidelines and learning materials.
+    </p>
+  </section>
+
+  <footer>
+    Physiotherapy Department · Federal Teaching Hospital, Gombe
+  </footer>
+
+  <!-- Authentication Modal -->
+  <div class="modal" id="authModal">
+    <div class="panel">
+
+      <button class="close" id="closeModal">×</button>
+
+      <h2 id="formTitle">Create your account</h2>
+
+      <form id="authForm">
+
+        <label for="fullName">Full name</label>
+        <input id="fullName" type="text" required>
+
+        <label for="username">Username</label>
+        <input id="username" type="text" required>
+
+        <label for="email">Email address</label>
+        <input id="email" type="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" minlength="8" required>
+
+        <button class="btn primary" type="submit" id="submitBtn">
+          Register
+        </button>
+
+      </form>
+
+      <p id="message"></p>
+
+    </div>
+  </div>
+
+  <!-- Supabase and Application Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
 </body>
 </html>
